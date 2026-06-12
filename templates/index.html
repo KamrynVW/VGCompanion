@@ -56,6 +56,9 @@
         <a class="button-link" href="/battle">Battle Tool</a>
         <a class="button-link" href="/team">Team Tool</a>
       </div>
+        {% if error %}
+            <p style="color: red; margin-top: 16px;">{{ error }}</p>
+        {% endif %}
     </div>
   </body>
 </html>
