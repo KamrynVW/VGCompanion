@@ -30,6 +30,10 @@ def battle_log_page():
         return render_template("index.html", error="No teams found. Please add a team to use the battle log.")
     return "Battle log page placeholder"
 
+@app.route("/team")
+def team_create_page():
+    return render_template("team_create.html")
+
 # Open the browser to the Flask Server (should be portable)
 def open_browser():
     webbrowser.open("http://127.0.0.1:5000")

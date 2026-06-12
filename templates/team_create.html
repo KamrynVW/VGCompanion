@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VGCompanion - Team Creation</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 24px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+      }
+
+      td {
+        border: 1px solid #ccc;
+        padding: 0;
+        vertical-align: top;
+        width: 50%;
+      }
+
+      .cell-split {
+        display: flex;
+        min-height: 240px;
+      }
+
+      .cell-split img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        margin: 12px;
+        border: 1px solid #aaa;
+        cursor: pointer;
+      }
+
+      .cell-inputs {
+        flex: 1;
+        padding: 12px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .cell-inputs input {
+        width: 90%;
+        padding: 8px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+      }
+
+      .modal-backdrop.active {
+        display: flex;
+      }
+
+      .modal {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: min(460px, 90%);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+      }
+
+      .modal h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .modal input {
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        font-size: 15px;
+      }
+
+      .suggestions {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 160px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .suggestions li {
+        padding: 10px 12px;
+        cursor: pointer;
+      }
+
+      .suggestions li:hover {
+        background: #f4f4f4;
+      }
+
+      .modal-actions {
+        margin-top: 14px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .modal-actions button {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .modal-actions .cancel {
+        background: #e0e0e0;
+      }
+
+      .modal-actions .apply {
+        background: #7e308e;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Create a New Team</h1>
+    <table>
+      <tr>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-split">
+            <img src="https://via.placeholder.com/140" alt="Team image" />
+            <div class="cell-inputs">
+              <input type="text" placeholder="Input 1" />
+              <input type="text" placeholder="Input 2" />
+              <input type="text" placeholder="Input 3" />
+              <input type="text" placeholder="Input 4" />
+              <input type="text" placeholder="Input 5" />
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="modal-backdrop" id="imageModal">
+      <div class="modal">
+        <h2>Enter a Pokémon</h2>
+        <input id="imageKeyInput" list="imageKeys" type="text" autocomplete="off" />
+        <datalist id="imageKeys">
+          <option value="bulbasaur">
+          <option value="charmander">
+          <option value="squirtle">
+          <option value="pikachu">
+          <option value="eevee">
+        </datalist>
+        <div class="modal-actions">
+          <button type="button" class="cancel" id="cancelModal">Cancel</button>
+          <button type="button" class="apply" id="applyModal">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const allowedKeys = [
+        'bulbasaur',
+        'charmander',
+        'squirtle',
+        'pikachu',
+        'eevee'
+      ];
+
+      function buildImageUrl(key) {
+        return `https://img.pokemondb.net/sprites/home/normal/${key.toLowerCase()}.png`;
+      }
+
+      let activeImage = null;
+      let activeMainInput = null;
+      const modal = document.getElementById('imageModal');
+      const input = document.getElementById('imageKeyInput');
+      const cancelModal = document.getElementById('cancelModal');
+      const applyModal = document.getElementById('applyModal');
+
+      function openModal(image) {
+        activeImage = image;
+        activeMainInput = image.closest('.cell-split').querySelector('.cell-inputs input');
+        input.value = '';
+        modal.classList.add('active');
+        input.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        activeImage = null;
+        activeMainInput = null;
+      }
+
+      document.querySelectorAll('.cell-split img').forEach(function(image) {
+        image.addEventListener('click', function() {
+          openModal(image);
+        });
+      });
+
+      cancelModal.addEventListener('click', function() {
+        closeModal();
+      });
+
+      function applySelection() {
+        const selectedKey = input.value.trim().toLowerCase();
+        if (!selectedKey || !allowedKeys.includes(selectedKey)) {
+          alert('Please choose one of the accepted keywords from the list.');
+          return;
+        }
+
+        if (activeImage) {
+          activeImage.src = buildImageUrl(selectedKey);
+        }
+        if (activeMainInput) {
+          activeMainInput.value = selectedKey;
+        }
+        closeModal();
+      }
+
+      applyModal.addEventListener('click', applySelection);
+
+      input.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applySelection();
+        }
+      });
+
+      modal.addEventListener('click', function(event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
